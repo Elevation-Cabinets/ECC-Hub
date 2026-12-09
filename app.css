@@ -18,6 +18,8 @@ h1 { font-size: 24px; font-weight: 800; letter-spacing: .2px; }
 h2 { font-size: 18px; font-weight: 700; }
 h3 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
 button, input, select, textarea { font: inherit; }
+/* Solid black strip behind the phone's clock/battery so content never shows under it */
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: var(--safe-t); background: var(--black); z-index: 45; }
 .boot { display: grid; place-items: center; height: 100vh; background: var(--black); }
 
 /* ---------- layout ---------- */
@@ -34,14 +36,14 @@ button, input, select, textarea { font: inherit; }
 
 @media (min-width: 768px) {
   .tabs { display: none; }
-  .side { display: flex; flex-direction: column; width: 220px; flex: none; background: var(--black); color: #b9b9b6; position: sticky; top: 0; height: 100vh; padding: 20px 12px; border-right: 4px solid var(--walnut); }
+  .side { display: flex; flex-direction: column; width: 220px; flex: none; background: var(--black); color: #b9b9b6; position: sticky; top: 0; height: 100vh; padding: calc(20px + var(--safe-t)) 12px calc(12px + var(--safe-b)); border-right: 4px solid var(--walnut); }
   .side .brand { padding: 4px 10px 22px; color: #fff; }
   .side .brand svg { width: 150px; height: auto; }
   .side a { color: #b9b9b6; text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 10px 10px; border-radius: 8px; font-size: 15px; position: relative; }
   .side a.on { background: var(--char-2); color: #fff; }
   .side a .dot { position: static; margin-left: auto; }
   .side .who { margin-top: auto; font-size: 13px; padding: 10px; border-top: 1px solid var(--char-2); }
-  .main { padding: 28px 32px 48px; }
+  .main { padding: calc(28px + var(--safe-t)) 32px calc(48px + var(--safe-b)); }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .side { width: 76px; }
@@ -125,12 +127,12 @@ legend { font-weight: 700; color: var(--ink); padding: 0 6px; }
 
 /* ---------- modal ---------- */
 .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
-.modal { background: var(--paper); width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; border-radius: 14px 14px 0 0; padding: 18px 16px calc(18px + var(--safe-b)); }
+.modal { background: var(--paper); width: 100%; max-width: 640px; max-height: calc(100vh - var(--safe-t) - 12px); overflow-y: auto; border-radius: 14px 14px 0 0; padding: 18px 16px calc(18px + var(--safe-b)); }
 @media (min-width: 640px) { .modal-bg { align-items: center; } .modal { border-radius: 14px; } }
 .modal .spread { margin-bottom: 12px; }
 
 /* ---------- sign in ---------- */
-.auth { min-height: 100vh; display: grid; place-items: center; background: var(--black); padding: 20px; }
+.auth { min-height: 100vh; display: grid; place-items: center; background: var(--black); padding: calc(20px + var(--safe-t)) 20px calc(20px + var(--safe-b)); }
 .auth .box { width: 100%; max-width: 380px; background: var(--white); border-radius: 14px; overflow: hidden; }
 .auth .head { background: var(--black); color: #fff; padding: 26px 22px 20px; border-bottom: 5px solid var(--walnut); }
 .auth .head svg { width: 230px; max-width: 100%; height: auto; }
