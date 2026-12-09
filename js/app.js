@@ -168,7 +168,6 @@ function authScreen(mode = 'signin', message = '') {
     if (mode === 'signin') {
       const { error } = await sb.auth.signInWithPassword({ email: d.email, password: d.password });
       if (error) return fail(error.message);
-      await sb.rpc('record_sign_in', { p_device: navigator.userAgent });
       location.hash = '#/'; start();
     } else if (mode === 'signup') {
       const { data, error } = await sb.auth.signUp({ email: d.email, password: d.password, options: { data: { full_name: d.full_name }, emailRedirectTo: location.origin } });
@@ -703,7 +702,7 @@ async function route() {
   const params = new URLSearchParams(qs || '');
   const parts = path.split('/').filter(Boolean);
   try {
-    if (path === '/signout') { await sb.auth.signOut(); location.hash = '#/'; return start(); }
+    if (path === '/signout') { sessionStorage.removeItem('ecc-seen'); await sb.auth.signOut(); location.hash = '#/'; return start(); }
     if (!parts.length) return await viewHome();
     const [a, b, c] = parts;
     if (a === 'pipeline') return await viewPipeline(params);
@@ -739,6 +738,8 @@ async function start() {
     return;
   }
   if (!started) { started = true; window.addEventListener('hashchange', route); listenForAlerts(); }
+  // Log each time the app is opened (once per browser session), so the activity log shows when people access it
+  if (!sessionStorage.getItem('ecc-seen')) { sessionStorage.setItem('ecc-seen', '1'); sb.rpc('record_sign_in', { p_device: navigator.userAgent }).then(() => {}); }
   await refreshUnread();
   route();
 }
